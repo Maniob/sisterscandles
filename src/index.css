@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+
+  /* Paleta SistersCandles inspirowana materiałami marki: ciepły krem, beż jedwabny, latte, kakao i espresso */
+  --color-cream: #f6efe6;
+  --color-sand: #ece0d2;
+  --color-clay: #dfcfbc;
+  --color-cocoa: #8c684f;
+  --color-caramel: #b8967b;
+  --color-espresso: #3a2b22;
+  --color-ink: #2a1f18;
+  --color-ink-soft: #5a483c;
+  --color-muted: #8a7463;
+
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-flicker: flicker 1.8s ease-in-out infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1) rotate(-1.5deg);
+  }
+  25% {
+    transform: scale(1.07, 1.14) rotate(2deg);
+  }
+  50% {
+    transform: scale(0.94, 0.92) rotate(-2.5deg);
+  }
+  75% {
+    transform: scale(1.04, 1.07) rotate(1.5deg);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream font-sans text-ink antialiased;
+}
+
+::selection {
+  background: #8c684f;
+  color: #f6efe6;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f6efe6;
+}
+::-webkit-scrollbar-thumb {
+  background: #8c684f;
+  border-radius: 999px;
+  border: 3px solid #f6efe6;
+}
+
+.text-stroke {
+  -webkit-text-stroke: 1px rgba(140, 104, 79, 0.22);
+  color: transparent;
+}
+
+.text-stroke-light {
+  -webkit-text-stroke: 1px rgba(246, 239, 230, 0.25);
+  color: transparent;
+}
+
+img[data-zoom] { cursor: zoom-in; }
